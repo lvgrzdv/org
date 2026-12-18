@@ -28,13 +28,14 @@ nav a:hover,nav a.on{background:var(--b);color:var(--w);box-shadow:0 0 0 2px var
 .blue .badge{background:var(--w);color:var(--b)}
 /* hero */
 #top{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:12vh 0 5vh;overflow:hidden;position:relative}
-.h1{font-weight:900;text-transform:uppercase;font-size:17vw;line-height:.82;letter-spacing:-.055em;margin-left:-.03em;white-space:nowrap}
+.hw{position:relative;z-index:1;width:100%;padding:0 3vw}
+.h1{text-align:center;font-weight:900;text-transform:uppercase;font-size:17vw;line-height:.82;letter-spacing:-.055em;white-space:nowrap}
 .h1 .c{display:inline-block;transform:translateY(105%);animation:up 1s var(--e) forwards;animation-delay:calc(var(--i)*60ms)}
 .h1w{display:inline-block;overflow:hidden;padding-bottom:.05em}
 @keyframes up{to{transform:none}}
-.sub{font-weight:800;text-transform:uppercase;font-size:6.4vw;line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.55);margin-top:-.28em;position:relative;white-space:nowrap;opacity:0;animation:fade 1.2s .9s forwards}
+.sub{text-align:center;font-weight:800;text-transform:uppercase;font-size:6.4vw;line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.55);margin-top:-.28em;position:relative;white-space:nowrap;opacity:0;animation:fade 1.2s .9s forwards}
 @keyframes fade{to{opacity:1}}
-.path{width:100%;height:auto;margin:4vh 0;overflow:visible}
+.path{display:block;width:100%;max-width:1300px;height:auto;margin:4vh auto;overflow:visible}
 .path path{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:10 12;animation:march 2.4s linear infinite}
 @keyframes march{to{stroke-dashoffset:-44}}
 .path g{opacity:0;transform-box:fill-box;transition:opacity .6s;cursor:pointer}
@@ -43,7 +44,7 @@ nav a:hover,nav a.on{background:var(--b);color:var(--w);box-shadow:0 0 0 2px var
 @media(max-width:820px){.path text{font-size:34px}}
 .path g:hover circle{r:15}
 .path circle{transition:r .3s}
-.auth{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;text-transform:uppercase;font-size:clamp(14px,2.6vw,34px);letter-spacing:-.02em}
+.auth{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;text-transform:uppercase;font-size:clamp(14px,2.6vw,34px);letter-spacing:-.02em}
 .auth span{opacity:0;transform:translateY(24px);animation:fu .8s var(--e) forwards}
 .auth span:nth-child(1){animation-delay:1.6s}.auth span:nth-child(2){animation-delay:1.75s}.auth span:nth-child(3){animation-delay:1.9s}
 @keyframes fu{to{opacity:1;transform:none}}
@@ -113,14 +114,14 @@ nav a:hover,nav a.on{background:var(--b);color:var(--w);box-shadow:0 0 0 2px var
 <nav id="nav"><a href="#top">Начало</a><a href="#values">Ценности?</a><a href="#f0">Ночной гость</a><a href="#f1">Судьба человека</a><a href="#f2">Экипаж</a><a href="#f3">Странная женщина</a></nav>
 
 <header id="top" class="blue">
-<div class="wrap" style="width:100%">
+<div class="hw">
 <h1 class="h1" id="h1" aria-label="Ценности в советском кино"></h1>
 <div class="sub" aria-hidden="true">в советском кино</div>
 </div>
-<div class="wrap" style="width:100%"><svg class="path" id="path" viewBox="0 0 1200 260" aria-label="Фильмы">
+<div class="hw"><svg class="path" id="path" viewBox="0 0 1200 260" aria-label="Фильмы">
 <path id="pp" d="M10 90 C 110 60 190 30 230 100 S 170 220 300 200 S 430 120 560 165 S 740 245 880 160 S 1030 70 1190 135"/>
 </svg></div>
-<div class="wrap auth" style="width:100%"><span>Аношин Артём</span><span>Б26ДЗ09</span><span>Груздев Лев</span></div>
+<div class="hw auth"><span>Аношин Артём</span><span>Б26ДЗ09</span><span>Груздев Лев</span></div>
 </header>
 
 <section id="values" class="slide">
@@ -211,10 +212,10 @@ $("#films").innerHTML=F.map((f,i)=>{
 const pp=$("#pp"),L=pp.getTotalLength(),svg=$("#path");
 [["ночной гость",.03,0],["экипаж",.3,1],["судьба человека",.56,2],["странная женщина",.82,3]].forEach(([t,f,i],k)=>{
  const p=pp.getPointAtLength(L*f);
- svg.insertAdjacentHTML("beforeend",'<a href="#f'+[0,2,1,3][k]+'"><g style="--i:'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="11" fill="#fff"/><text text-anchor="'+(k==3?'end':'start')+'" x="'+(p.x+(k==3?-16:16))+'" y="'+(p.y+(k==3?38:-14))+'" transform="rotate(-8 '+(p.x+(k==3?-16:16))+' '+(p.y+(k==3?38:-14))+')">'+t+'</text></g></a>');
+ svg.insertAdjacentHTML("beforeend",'<a href="#f'+[0,2,1,3][k]+'"><g style="--i:'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="11" fill="#fff"/><text text-anchor="'+(k==3?'end':'start')+'" x="'+(p.x+(k==3?-16:16))+'" y="'+(p.y+(k==2?38:-14))+'" transform="rotate(-8 '+(p.x+(k==3?-16:16))+' '+(p.y+(k==2?38:-14))+')">'+t+'</text></g></a>');
 });
 setTimeout(()=>svg.classList.add("on"),300);
-function fit(){document.querySelectorAll(".h1").forEach(h=>{const w=h.firstChild;h.style.fontSize="100px";const k=innerWidth*.94/w.offsetWidth;h.style.fontSize=(100*k)+"px";if(h.id=="h1")document.querySelector(".sub").style.fontSize=(100*k*.385)+"px"})}
+function fit(){document.querySelectorAll(".h1").forEach(h=>{const w=h.firstChild;h.style.fontSize="100px";const k=document.documentElement.clientWidth*.94/w.offsetWidth;h.style.fontSize=(100*k)+"px";if(h.id=="h1")document.querySelector(".sub").style.fontSize=(100*k*.385)+"px"})}
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
@@ -228,3 +229,4 @@ addEventListener("scroll",sc,{passive:true});sc();
 </script>
 </body>
 </html>
+
